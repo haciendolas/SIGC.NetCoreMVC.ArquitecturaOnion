@@ -93,5 +93,11 @@
             public const string OK = "OK";
             public const string VARIANT_EXISTS = "VARIANT_EXISTS";
         }
+
+        public static class CatalogConfiguration
+        {
+            public const string OK = "OK";
+            public const string FIELDS_EXISTS = "FIELDS_EXISTS";
+        }
     }
 }

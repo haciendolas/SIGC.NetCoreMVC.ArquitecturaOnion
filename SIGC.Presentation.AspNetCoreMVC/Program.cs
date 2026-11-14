@@ -34,6 +34,7 @@ using SIGC.Presentation.AspNetCoreMVC.Areas.Product.Services.CatalogPriceService
 using SIGC.Presentation.AspNetCoreMVC.Areas.Product.Services.CatalogTaxService;
 using SIGC.Presentation.AspNetCoreMVC.Areas.Product.Services.CatalogTaxExemptionService;
 using SIGC.Presentation.AspNetCoreMVC.Areas.Product.Services.CatalogStockService;
+using SIGC.Presentation.AspNetCoreMVC.Areas.Product.Services.CatalogConfigurationService;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -92,6 +93,7 @@ builder.Services.AddScoped<ICatalogPriceService, CatalogPriceService>();
 builder.Services.AddScoped<ICatalogTaxService, CatalogTaxService>();
 builder.Services.AddScoped<ICatalogTaxExemptionService, CatalogTaxExemptionService>();
 builder.Services.AddScoped<ICatalogStockService, CatalogStockService>();
+builder.Services.AddScoped<ICatalogConfigurationService, CatalogConfigurationService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

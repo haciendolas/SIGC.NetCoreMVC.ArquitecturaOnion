@@ -5,6 +5,7 @@ using SIGC.DomainService.IRepositories.IAttributeValueRepositories;
 using SIGC.DomainService.IRepositories.IAuthRepositories;
 using SIGC.DomainService.IRepositories.IBrandRepositories;
 using SIGC.DomainService.IRepositories.ICatalogActiveIngredientRepositories;
+using SIGC.DomainService.IRepositories.ICatalogConfigurationRepositories;
 using SIGC.DomainService.IRepositories.ICatalogPresentationRepositories;
 using SIGC.DomainService.IRepositories.ICatalogPriceRepositories;
 using SIGC.DomainService.IRepositories.ICatalogRepositories;
@@ -46,6 +47,7 @@ using SIGC.Infrastructure.ADONET.SQLSERVER.Repositories.AttributeValueRepositori
 using SIGC.Infrastructure.ADONET.SQLSERVER.Repositories.AuthRepositories;
 using SIGC.Infrastructure.ADONET.SQLSERVER.Repositories.BrandRepositories;
 using SIGC.Infrastructure.ADONET.SQLSERVER.Repositories.CatalogActiveIngredientRepositories;
+using SIGC.Infrastructure.ADONET.SQLSERVER.Repositories.CatalogConfigurationRepositories;
 using SIGC.Infrastructure.ADONET.SQLSERVER.Repositories.CatalogPresentationRepositories;
 using SIGC.Infrastructure.ADONET.SQLSERVER.Repositories.CatalogPriceRepositories;
 using SIGC.Infrastructure.ADONET.SQLSERVER.Repositories.CatalogRepositories;
@@ -249,6 +251,11 @@ namespace SIGC.Infrastructure.ADONET.SQLSERVER
             services.AddScoped<ICatalogStockVerifyFieldsRepository, CatalogStockVerifyFieldsRepository>();
             services.AddScoped<ICatalogStockListRepository, CatalogStockListRepository>();
             services.AddScoped<ICatalogStockUpdateRepository, CatalogStockUpdateRepository>();
+
+            services.AddScoped<ICatalogConfigurationCreateRepository, CatalogConfigurationCreateRepository>();
+            services.AddScoped<ICatalogConfigurationVerifyFieldsRepository, CatalogConfigurationVerifyFieldsRepository>();
+            services.AddScoped<ICatalogConfigurationListRepository, CatalogConfigurationListRepository>();
+            services.AddScoped<ICatalogConfigurationUpdateRepository, CatalogConfigurationUpdateRepository>();
 
             return services;
         }

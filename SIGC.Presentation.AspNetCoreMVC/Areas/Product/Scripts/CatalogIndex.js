@@ -133,6 +133,21 @@
                 });
             };
 
+            $('#btnCatalogConfigurationNew').on('click', function () {
+                Catalog._Clear.fnCatalogConfigurationGet();
+            });
+            if ($('#btnCatalogConfigurationCreate').length > 0) {
+                $('#btnCatalogConfigurationCreate').on('click', function () {
+                    Catalog._Operation.fnCatalogConfigurationCreateUpdate();
+                });
+            };
+            if ($('#btnCatalogConfigurationUpdate').length > 0) {
+                $('#btnCatalogConfigurationUpdate').hide();
+                $('#btnCatalogConfigurationUpdate').on('click', function () {
+                    Catalog._Operation.fnCatalogConfigurationCreateUpdate();
+                });
+            };
+
             $('#btnQuitar').hide();
             $('#btnQuitar').on('click', function () {
                 Uti.Image.Preview('imgCatalogImage');
@@ -155,6 +170,7 @@
             $('#cboGlobalEstablishmentID').on('change', function () {
                 Catalog._Search.fnWarehouseComboBox();
                 Catalog._Search.fnCatalogStockGrid();
+                Catalog._Search.fnCatalogConfigurationGrid();
             });
             $('#chkCatalogHasVariants').on('change', function () {
                 const CatalogHasVariants = $(this).is(':checked');
@@ -258,6 +274,15 @@
                 if (btnCatalogStockCreate.length > 0) btnCatalogStockCreate.show();
                 if (btnCatalogStockUpdate.length > 0) btnCatalogStockUpdate.hide();
                 Catalog._Validation.fnCatalogStockCreateUpdateReset();
+            },
+            fnCatalogConfigurationGet: function () {
+                $('#hdCatalogConfigurationID').val('');
+                $('#chkCatalogConfigurationIsStockManaged').prop('checked', true);
+                $('#chkCatalogConfigurationIsAffectStock').prop('checked', true);
+                const btnCatalogConfigurationCreate = $('#btnCatalogConfigurationCreate');
+                const btnCatalogConfigurationUpdate = $('#btnCatalogConfigurationUpdate');
+                if (btnCatalogConfigurationCreate.length > 0) btnCatalogConfigurationCreate.show();
+                if (btnCatalogConfigurationUpdate.length > 0) btnCatalogConfigurationUpdate.hide();              
             }
         },
         _Other: {
@@ -756,8 +781,7 @@
                             Catalog._Other.fnConfigurationTabs();
                             $('#txtCatalogID').val(data[0]);
                             $('input[name="CatalogNameLabel"]').val(data[2]);
-                            Catalog._Search.fnCatalogVariantComboBox();
-                            Catalog._Search.fnCatalogStockGrid();
+                            Catalog._Search.fnCatalogConfigurationGrid();
                         });
                     },
                     drawCallback: function (data) {
@@ -1330,6 +1354,53 @@
                         }
                     };
                 });
+            },
+            fnCatalogConfigurationGrid: function (preload = false) {
+                const EstablishmentID = $('#cboGlobalEstablishmentID').val() === '' ? null : $('#cboGlobalEstablishmentID').val();
+                const CatalogID = $('#txtCatalogID').val() == 'GENERADO' ? 0 : $('#txtCatalogID').val();
+                const options = {
+                    url: Uti.Url.Base + '/Product/CatalogConfiguration/CatalogConfigurationList/' + CatalogID + '?EstablishmentID=' + EstablishmentID,
+                    type: Uti.Variable.FetchAjax.Type.Get,
+                    preload: preload
+                };
+                Uti.Ajax.Custom(options, function (response) {
+                    Uti.Modal.Message(response.type, response.message, response.function);
+                    if (response.type === Uti.Message.Type.Session) {
+                        Uti.Modal.Process();
+                    }
+                    if (response.type === Uti.Message.Type.Query) {
+                        const element = $('#catalog-configuration-list');
+                        element.html('');
+                        const { data: rowData } = response;
+                        if (rowData && rowData.length > 0) {
+                            const linkUpdate = Uti.Variable.Control();
+                            linkUpdate.Type = Uti.Variable.ButtonType.Update;
+                            rowData.forEach(item => {
+                                const rowId = `row${item.CatalogConfigurationID}`;
+                                const column = `<tr id='${rowId}'>                                      
+                                            <td class="text-center">${item.establishmentName}</td> 
+                                            <td class="text-center">${item.catalogConfigurationIsStockManaged ? 'SI' : 'NO'}</td>
+                                            <td class="text-center">${item.catalogConfigurationIsAffectStock ? 'SI': 'NO'}</td> 
+                                            <td class="text-center" style="width:2%">${Uti.Control.LinkHRef(linkUpdate)}</td>
+                                          </tr>`;
+                                element.append(column).fadeIn('slow');
+                                element.find('#' + rowId + ' a[name = slnkEdit]').on('click', function () {
+                                    $('#hdCatalogConfigurationID').val(item.catalogConfigurationID);
+                                    $('#cboGlobalEstablishmentID').val(item.establishmentID);           
+                                    $('#chkCatalogConfigurationIsStockManaged').prop('checked', item.catalogConfigurationIsStockManaged);
+                                    $('#chkCatalogConfigurationIsAffectStock').prop('checked', item.catalogConfigurationIsAffectStock);                    
+                                    const btnCatalogConfigurationCreate = $('#btnCatalogConfigurationCreate');
+                                    const btnCatalogConfigurationUpdate = $('#btnCatalogConfigurationUpdate');
+                                    if (btnCatalogConfigurationCreate.length > 0) btnCatalogConfigurationCreate.hide();
+                                    if (btnCatalogConfigurationUpdate.length > 0) btnCatalogConfigurationUpdate.show();
+                                }).tooltip();
+                            });
+                        }
+                        else {
+                            element.append(`<tr><td colspan="4" class="text-center">${Uti.Message.Description.NoRecordsFound}'</td></tr>`);
+                        }
+                    };
+                });
             }
         },
         _Operation: {
@@ -1754,6 +1825,38 @@
                         };
                     });
                 }
+            },
+            fnCatalogConfigurationCreateUpdate: function () {      
+                const EstablishmentID = $('#cboGlobalEstablishmentID').val() | 0;
+                if (EstablishmentID === 0) {
+                    Uti.Message.Modal.Toastify('Debe seleccionar el establecimiento', Uti.Message.Type.Warning);
+                    return;
+                };
+
+                const CatalogConfigurationID = $('#hdCatalogConfigurationID').val() == '' ? 0 : $('#hdCatalogConfigurationID').val();
+                    const options = {
+                        url: Uti.Url.Base + '/Product/CatalogConfiguration/' + (CatalogConfigurationID == 0 ? 'CatalogConfigurationCreate' : 'CatalogConfigurationUpdate') + '',
+                        data: {
+                            CatalogConfigurationID: CatalogConfigurationID,
+                            EstablishmentID: EstablishmentID,
+                            CatalogID: $('#txtCatalogID').val() == 'GENERADO' ? 0 : $('#txtCatalogID').val(),
+                            CatalogConfigurationIsStockManaged: $('#chkCatalogConfigurationIsStockManaged').is(':checked'),
+                            CatalogConfigurationIsAffectStock: $('#chkCatalogConfigurationIsAffectStock').is(':checked'),
+                            RecordStateID: Uti.Variable.StateType.Active
+                        },
+                        type: CatalogConfigurationID == 0 ? Uti.Variable.FetchAjax.Type.Post : Uti.Variable.FetchAjax.Type.Put
+                    };
+                    Uti.Ajax.Custom(options, function (response) {
+                        Uti.Modal.Message(response.type, response.message, response.function);
+                        if (response.type === Uti.Message.Type.Session) {
+                            Uti.Modal.Process();
+                        };
+                        if (response.type === Uti.Message.Type.Success) {
+                            Uti.Modal.Process();
+                            Catalog._Clear.fnCatalogConfigurationGet();
+                            Catalog._Search.fnCatalogConfigurationGrid();
+                        };
+                    });                
             }
         }
     }
