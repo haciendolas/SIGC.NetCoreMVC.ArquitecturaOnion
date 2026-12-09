@@ -15,14 +15,14 @@
    Identifcador:		   Date Update  |   User Update   |  Description Update  
      @1
 ==============================================================================*/
-CREATE PROCEDURE Product.uspCatalogVariantChangeState
+ALTER PROCEDURE Product.uspCatalogVariantChangeState
 ( 
    @CatalogVariantID INT,
    @CompanyID INT,
    @RecordStateID TINYINT,
    @CatalogVariantUpdatedUserID INT, 
-   @CatalogVariantUpdatedUserName VARCHAR(20),
-   @CatalogVariantUpdatedUserFullName VARCHAR(80),
+   @CatalogVariantUpdatedUserName NVARCHAR(20),
+   @CatalogVariantUpdatedUserFullName NVARCHAR(80),
    @CatalogVariantUpdatedDateTime DATETIME
 )
 AS

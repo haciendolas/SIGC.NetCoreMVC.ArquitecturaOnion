@@ -15,14 +15,14 @@
    Identifcador:		   Date Update  |   User Update   |  Description Update  
      @1
 ==============================================================================*/
-CREATE PROCEDURE Product.uspCatalogPriceChangeState
+ALTER PROCEDURE Product.uspCatalogPriceChangeState
 ( 
    @CatalogPriceID INT,
    @CompanyID INT,
    @RecordStateID TINYINT,
    @CatalogPriceUpdatedUserID INT, 
-   @CatalogPriceUpdatedUserName VARCHAR(20),
-   @CatalogPriceUpdatedUserFullName VARCHAR(80),
+   @CatalogPriceUpdatedUserName NVARCHAR(20),
+   @CatalogPriceUpdatedUserFullName NVARCHAR(80),
    @CatalogPriceUpdatedDateTime DATETIME
 )
 AS

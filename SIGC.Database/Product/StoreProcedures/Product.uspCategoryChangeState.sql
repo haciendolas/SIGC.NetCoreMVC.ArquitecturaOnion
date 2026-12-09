@@ -22,8 +22,8 @@ ALTER PROCEDURE Product.uspCategoryChangeState
    @CategoryID INT,
    @RecordStateID TINYINT,
    @CategoryUpdatedUserID INT,
-   @CategoryUpdatedUserName VARCHAR(20),
-   @CategoryUpdatedUserFullName VARCHAR(80),
+   @CategoryUpdatedUserName NVARCHAR(20),
+   @CategoryUpdatedUserFullName NVARCHAR(80),
    @CategoryUpdatedDateTime DATETIME
 )
 AS

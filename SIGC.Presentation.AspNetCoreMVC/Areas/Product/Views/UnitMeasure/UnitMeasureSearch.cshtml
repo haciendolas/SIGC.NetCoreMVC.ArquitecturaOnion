@@ -1,0 +1,56 @@
+﻿@using SIGC.Presentation.AspNetCoreMVC.Areas.Security.Models.Ubigeo
+@{
+    Layout = null;
+}
+<div class="card-body border-bottom-dashed border-bottom">
+    <form method="dialog">
+        <div class="row pb-2">
+            <label for="stxtUnitMeasureName" class="col-sm-2 col-form-label">Nombre Unidad Medida</label>
+            <div class="col-sm-3">
+                <input type="text" class="form-control" id="stxtUnitMeasureName" name="sUnitMeasureName" maxlength="50" />
+            </div>
+            <label for="scboCountryID" class="col-sm-1 col-form-label">País</label>
+            <div class="col-sm-3">
+                <select class="form-select" id="scboCountryID" name="sCountryID">
+                    @if (@ViewBag.CountryList != null)
+                    {
+                        <option value="">TODOS</option>
+                        var CountryList = ViewBag.CountryList as List<UbigeoListByClassAndCodeAndLenCodeResponseModel>;
+                        @foreach (var Item in CountryList!)
+                        {
+                            <option value="@Item.UbigeoID">@Item.UbigeoName</option>
+                        }
+                    }
+                </select>
+            </div>
+            <label for="scboStateID" class="col-sm-1 col-form-label">Estado</label>
+            <div class="col-sm-2">
+                <select class="form-select" id="scboStateID" name="sStateID">
+                    <option value="10">Todos</option>
+                    <option value="1">Activo</option>
+                    <option value="0">Inactivo</option>
+                </select>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="card-body">
+    <div class="table-responsive table-card p-1">
+        <table class="table align-middle" id="dtUnitMeasure">
+            <thead class="table-light text-muted">
+                <tr>
+                    <td class="text-center">País</td>
+                    <td class="text-center">ID</td>
+                    <td class="text-center">Código</td>
+                    <td class="text-center">Nombre</td>
+                    <td class="text-center">Estado</td>
+                    <td class="text-center">Última fecha</td>
+                    <td class="text-center">Último usuario </td>
+                    <td class="text-center" colspan="2" style="width:8%">Opciones</td>
+                </tr>
+            </thead>
+            <tbody id="details-list">
+            </tbody>
+        </table>
+    </div>
+</div>

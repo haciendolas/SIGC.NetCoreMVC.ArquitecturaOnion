@@ -21,8 +21,8 @@ ALTER PROCEDURE Product.uspCatalogChangeState
    @CompanyID INT,
    @RecordStateID TINYINT,
    @CatalogUpdatedUserID INT, 
-   @CatalogUpdatedUserName VARCHAR(20),
-   @CatalogUpdatedUserFullName VARCHAR(80),
+   @CatalogUpdatedUserName NVARCHAR(20),
+   @CatalogUpdatedUserFullName NVARCHAR(80),
    @CatalogUpdatedDateTime DATETIME
 )
 AS

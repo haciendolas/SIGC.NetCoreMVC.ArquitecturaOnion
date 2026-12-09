@@ -15,14 +15,14 @@
    Identifcador:		   Date Update  |   User Update   |  Description Update  
      @1
 ==============================================================================*/
-CREATE PROCEDURE Product.uspCatalogTaxExemptionChangeState
+ALTER PROCEDURE Product.uspCatalogTaxExemptionChangeState
 ( 
    @CatalogTaxExemptionID INT,
    @CompanyID INT,
    @RecordStateID TINYINT,
    @CatalogTaxExemptionUpdatedUserID INT, 
-   @CatalogTaxExemptionUpdatedUserName VARCHAR(20),
-   @CatalogTaxExemptionUpdatedUserFullName VARCHAR(80),
+   @CatalogTaxExemptionUpdatedUserName NVARCHAR(20),
+   @CatalogTaxExemptionUpdatedUserFullName NVARCHAR(80),
    @CatalogTaxExemptionUpdatedDateTime DATETIME
 )
 AS

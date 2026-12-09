@@ -75,7 +75,10 @@ public class MessageService(IServiceProvider ServiceProvider) : IMessageService
                 { MessageDescriptionConst.EXIST_CATALOGTAX_FIELDS, "A tax already exists for the selected combination. Please verify the information entered" },
                 { MessageDescriptionConst.EXIST_CATALOGTAXEXEMPTION_FIELDS, "A tax exemption already exists for the selected combination. Please verify the information entered" },
                 { MessageDescriptionConst.EXIST_CATALOGSTOCK_VARIANT, "The variant has already been added to the warehouse" },
-                { MessageDescriptionConst.EXIST_CATALOGCONFIGURATION_FIELDS, "The inventory configuration has already been added to the establishment" }
+                { MessageDescriptionConst.EXIST_CATALOGCONFIGURATION_FIELDS, "The inventory configuration has already been added to the establishment" },
+                { MessageDescriptionConst.EXIST_UNITMEASURE_CODE, "The unit of measurement code already exists" },
+                { MessageDescriptionConst.EXIST_UNITMEASURE_NAME, "The unit of measurement name already exists." },
+                { MessageDescriptionConst.EXIST_UNITMEASURE_CODE_AND_NAME, "The unit of measurement code and name already exist." }
             },
 
             [(short)IdiomEnum.Spanish] = new()
@@ -129,7 +132,10 @@ public class MessageService(IServiceProvider ServiceProvider) : IMessageService
                 { MessageDescriptionConst.EXIST_CATALOGTAX_FIELDS, "Ya existe un impuesto registrado para la combinación seleccionada. Verifique los datos ingresados" },
                 { MessageDescriptionConst.EXIST_CATALOGTAXEXEMPTION_FIELDS, "Ya existe una exoneración de impuesto registrado. Verifique los datos ingresados" },
                 { MessageDescriptionConst.EXIST_CATALOGSTOCK_VARIANT, "La variante ya se encuentra agregada al almacen" },
-                { MessageDescriptionConst.EXIST_CATALOGCONFIGURATION_FIELDS, "La configuración de inventario ya se encuentra agregada al establecimiento" }
+                { MessageDescriptionConst.EXIST_CATALOGCONFIGURATION_FIELDS, "La configuración de inventario ya se encuentra agregada al establecimiento" },
+                { MessageDescriptionConst.EXIST_UNITMEASURE_CODE, "El código de la unidad medida ya existe" },
+                { MessageDescriptionConst.EXIST_UNITMEASURE_NAME, "El nombre de la unidad medida ya existe" },
+                { MessageDescriptionConst.EXIST_UNITMEASURE_CODE_AND_NAME, "El código y el nombre de la unidad medida ya existe" }
             }
         };
     }

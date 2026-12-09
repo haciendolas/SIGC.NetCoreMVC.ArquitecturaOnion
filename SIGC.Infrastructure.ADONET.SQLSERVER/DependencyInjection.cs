@@ -257,6 +257,13 @@ namespace SIGC.Infrastructure.ADONET.SQLSERVER
             services.AddScoped<ICatalogConfigurationListRepository, CatalogConfigurationListRepository>();
             services.AddScoped<ICatalogConfigurationUpdateRepository, CatalogConfigurationUpdateRepository>();
 
+            services.AddScoped<IUnitMeasureChangeStateRepository, UnitMeasureChangeStateRepository>();
+            services.AddScoped<IUnitMeasureCreateRepository, UnitMeasureCreateRepository>();         
+            services.AddScoped<IUnitMeasureUpdateRepository, UnitMeasureUpdateRepository>();
+            services.AddScoped<IUnitMeasureVerifyRepository, UnitMeasureVerifyRepository>();
+            services.AddScoped<IUnitMeasureGetRepository, UnitMeasureGetRepository>();
+            services.AddScoped<IUnitMeasurePaginationRepository, UnitMeasurePaginationRepository>();
+
             return services;
         }
     }

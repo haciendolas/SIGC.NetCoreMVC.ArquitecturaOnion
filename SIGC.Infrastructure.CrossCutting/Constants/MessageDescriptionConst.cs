@@ -41,6 +41,14 @@
         public const string EXIST_CATALOGTAXEXEMPTION_FIELDS = "ExistCatalogTaxExemptionFields";
         public const string EXIST_CATALOGSTOCK_VARIANT = "ExistCatalogStockVariant";
         public const string EXIST_CATALOGCONFIGURATION_FIELDS = "ExistCatalogConfigurationFields";
+        public const string EXIST_CODE = "ExistCode";
+        public const string EXIST_NAME = "ExistName";
+        public const string EXIST_CODE_AND_NAME = "ExistCodeAndName";
+        public const string EXIST_UNITMEASURE_CODE = "ExistUnitMeasureCode";
+        public const string EXIST_UNITMEASURE_NAME = "ExistUnitMeasureName";
+        public const string EXIST_UNITMEASURE_CODE_AND_NAME = "ExistUnitMeasureCodeAndName";
+
+
         //ERRORES DE DE REGISTROS
         public const string ERROR_OBJECT = "ErrorObject";
         public const string ERROR_OPERATION = "ErrorOperation";

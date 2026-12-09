@@ -12,7 +12,9 @@ namespace SIGC.Infrastructure.ADONET.SQLSERVER.Repositories.RoleRepositories
     {
         private readonly string ConnectionString;
         private readonly ITransactionAccessor TransactionAccessor;
-        public RoleVerifyCodeAndNameRepository(IOptions<AppDbContext> Options)
+        public RoleVerifyCodeAndNameRepository(IOptions<AppDbContext> Options,
+           ITransactionAccessor TransactionAccessor
+        )
         {
             ConnectionString = Options.Value.ConnectionDBCommerce360;
             this.TransactionAccessor = TransactionAccessor;

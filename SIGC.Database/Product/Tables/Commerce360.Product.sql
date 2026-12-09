@@ -29,7 +29,6 @@ CREATE TABLE Product.UnitMeasure(
   CountryID INT NOT NULL,
   UnitMeasureCode VARCHAR(10) NOT NULL,
   UnitMeasureName NVARCHAR(20) NOT NULL,
-  UnitMeasureFactorConversion NUMERIC(10,6),
   RecordOriginID TINYINT NOT NULL,
   RecordStateID TINYINT NOT NULL,
   UnitMeasureCreatedUserID INT NOT NULL,

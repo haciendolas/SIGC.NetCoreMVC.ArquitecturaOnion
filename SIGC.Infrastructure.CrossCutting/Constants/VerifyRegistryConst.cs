@@ -99,5 +99,13 @@
             public const string OK = "OK";
             public const string FIELDS_EXISTS = "FIELDS_EXISTS";
         }
+
+        public static class UnitMeasure
+        {
+            public const string OK = "OK";
+            public const string CODE_EXISTS = "CODE_EXISTS";
+            public const string NAME_EXISTS = "NAME_EXISTS";
+            public const string CODE_AND_NAME_EXISTS = "CODE_AND_NAME_EXISTS";
+        }
     }
 }

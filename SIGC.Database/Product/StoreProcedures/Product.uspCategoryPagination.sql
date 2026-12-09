@@ -15,7 +15,7 @@
 -- ============================================================================== 
 ALTER PROCEDURE Product.uspCategoryPagination(
    @CompanyID INT,  
-   @CategoryName VARCHAR(200)='',    
+   @CategoryName VARCHAR(100)='',    
    @RecordStateID TINYINT = 10,
    @PageNumber INT= 1,
    @PageSize INT = 10,
