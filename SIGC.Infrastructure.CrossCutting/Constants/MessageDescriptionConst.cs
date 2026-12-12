@@ -47,7 +47,7 @@
         public const string EXIST_UNITMEASURE_CODE = "ExistUnitMeasureCode";
         public const string EXIST_UNITMEASURE_NAME = "ExistUnitMeasureName";
         public const string EXIST_UNITMEASURE_CODE_AND_NAME = "ExistUnitMeasureCodeAndName";
-
+        public const string EXIST_PRESENTATION_NAME = "ExistPresentationName";
 
         //ERRORES DE DE REGISTROS
         public const string ERROR_OBJECT = "ErrorObject";

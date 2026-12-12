@@ -200,10 +200,22 @@ namespace SIGC.Infrastructure.ADONET.SQLSERVER
             services.AddScoped<ITherapeuticActionListRepository, TherapeuticActionListRepository>();
 
             services.AddScoped<IPresentationListRepository, PresentationListRepository>();
+            services.AddScoped<IPresentationChangeStateRepository, PresentationChangeStateRepository>();
+            services.AddScoped<IPresentationCreateRepository, PresentationCreateRepository>();
+            services.AddScoped<IPresentationUpdateRepository, PresentationUpdateRepository>();
+            services.AddScoped<IPresentationVerifyRepository, PresentationVerifyRepository>();
+            services.AddScoped<IPresentationGetRepository, PresentationGetRepository>();
+            services.AddScoped<IPresentationPaginationRepository, PresentationPaginationRepository>();
 
             services.AddScoped<IPriceTypeListRepository, PriceTypeListRepository>();
 
             services.AddScoped<IUnitMeasureListRepository, UnitMeasureListRepository>();
+            services.AddScoped<IUnitMeasureChangeStateRepository, UnitMeasureChangeStateRepository>();
+            services.AddScoped<IUnitMeasureCreateRepository, UnitMeasureCreateRepository>();
+            services.AddScoped<IUnitMeasureUpdateRepository, UnitMeasureUpdateRepository>();
+            services.AddScoped<IUnitMeasureVerifyRepository, UnitMeasureVerifyRepository>();
+            services.AddScoped<IUnitMeasureGetRepository, UnitMeasureGetRepository>();
+            services.AddScoped<IUnitMeasurePaginationRepository, UnitMeasurePaginationRepository>();
 
             services.AddScoped<ITaxListRepository, TaxListRepository>();
 
@@ -256,13 +268,6 @@ namespace SIGC.Infrastructure.ADONET.SQLSERVER
             services.AddScoped<ICatalogConfigurationVerifyFieldsRepository, CatalogConfigurationVerifyFieldsRepository>();
             services.AddScoped<ICatalogConfigurationListRepository, CatalogConfigurationListRepository>();
             services.AddScoped<ICatalogConfigurationUpdateRepository, CatalogConfigurationUpdateRepository>();
-
-            services.AddScoped<IUnitMeasureChangeStateRepository, UnitMeasureChangeStateRepository>();
-            services.AddScoped<IUnitMeasureCreateRepository, UnitMeasureCreateRepository>();         
-            services.AddScoped<IUnitMeasureUpdateRepository, UnitMeasureUpdateRepository>();
-            services.AddScoped<IUnitMeasureVerifyRepository, UnitMeasureVerifyRepository>();
-            services.AddScoped<IUnitMeasureGetRepository, UnitMeasureGetRepository>();
-            services.AddScoped<IUnitMeasurePaginationRepository, UnitMeasurePaginationRepository>();
 
             return services;
         }

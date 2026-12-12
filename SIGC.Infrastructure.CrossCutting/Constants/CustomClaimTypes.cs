@@ -12,5 +12,6 @@
         public const string COMPANY_SOCIALREASON = "companySocialReason";
         public const string ROLE_CODES = "roleCodes";
         public const string PERMISSIONS = "permissions";
+        public const string COMPANY_COUNTRYID = "companyCountryID";
     }
 }

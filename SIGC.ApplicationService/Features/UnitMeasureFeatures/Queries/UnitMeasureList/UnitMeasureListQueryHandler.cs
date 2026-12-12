@@ -9,13 +9,16 @@ namespace SIGC.ApplicationService.Features.UnitMeasureFeatures.Queries.UnitMeasu
 {
     internal class UnitMeasureListQueryHandler : IRequestHandler<UnitMeasureListQueryRequest, MsgResponse<List<UnitMeasureListResponseDto>>>
     {
-        private readonly IMessageService MessageService;    
+        private readonly IMessageService MessageService;
+        private readonly ICurrentSessionService CurrentSessionService;
         private readonly IUnitMeasureListRepository UnitMeasureListRepository;
 
         public UnitMeasureListQueryHandler(
+            ICurrentSessionService CurrentSessionService,
             IMessageService MessageService,   
             IUnitMeasureListRepository UnitMeasureListRepository
-            ) { 
+            ) {
+            this.CurrentSessionService = CurrentSessionService;
             this.MessageService = MessageService;        
             this.UnitMeasureListRepository = UnitMeasureListRepository;        
         }
@@ -25,7 +28,7 @@ namespace SIGC.ApplicationService.Features.UnitMeasureFeatures.Queries.UnitMeasu
             var MsgResponse = new MsgResponse<List<UnitMeasureListResponseDto>>();
             MsgResponse.Type = MessageTypeConst.QUERY;
             MsgResponse.Message = MessageService.GetMessageResult(MessageDescriptionConst.QUERY_RESULT);
-            MsgResponse.Data = await UnitMeasureListRepository.ListAsync(38,CancellationToken);
+            MsgResponse.Data = await UnitMeasureListRepository.ListAsync(CurrentSessionService.CompanyCountryID, CancellationToken);
             if (!MsgResponse.Data.Any())
             {
                 MsgResponse.Message = MessageService.GetMessageResult(MessageDescriptionConst.QUERY_EMPTY);

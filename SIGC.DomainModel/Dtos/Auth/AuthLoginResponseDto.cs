@@ -5,12 +5,13 @@
         string UserName,
         string UserFirstName,
         string UserLastName,
-        string UserMail,
+        string UserMail,     
+        string UserPhoto,
+        string UserRoleCodes,
         int CompanyID,
         string CompanyDocumentNumber,
         string CompanyTradeName,
-        string CompanySocialReason,
-        short StateID,
-        string UserPhoto
+        string CompanySocialReason, 
+        int CompanyCountryID
    );
 }

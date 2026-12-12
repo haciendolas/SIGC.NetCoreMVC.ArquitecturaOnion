@@ -12,6 +12,7 @@
         string CompanyTradeName { get; }
         List<string> RoleList { get; }
         short IdiomID { get; }
+        int CompanyCountryID { get; }
 
     }
 }

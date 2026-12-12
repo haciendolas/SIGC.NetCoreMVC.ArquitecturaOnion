@@ -47,6 +47,10 @@ namespace SIGC.Infrastructure.GeneralService.Services
              Convert.ToInt16(Context.HttpContext.User.Claims
             .First(q => q.Type == CustomClaimTypes.IDIOM_ID).Value);
 
+        public int CompanyCountryID =>
+                 Convert.ToInt16(Context.HttpContext.User.Claims
+                .First(q => q.Type == CustomClaimTypes.COMPANY_COUNTRYID).Value);
+
         private List<string> Roles()
         {
             var RoleCodes = Context.HttpContext.User.Claims

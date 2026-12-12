@@ -64,7 +64,8 @@ namespace SIGC.Infrastructure.GeneralService.Services
                 new Claim(CustomClaimTypes.IDIOM_ID, AppUser.IdiomID.ToString()),
                 new Claim(CustomClaimTypes.COMPANY_DOCUMENTNUMBER, AppUser.CompanyDocumentNumber),
                 new Claim(CustomClaimTypes.COMPANY_SOCIALREASON, AppUser.CompanySocialReason),
-                new Claim(CustomClaimTypes.COMPANY_TRADENAME, AppUser.CompanyTradeName)
+                new Claim(CustomClaimTypes.COMPANY_TRADENAME, AppUser.CompanyTradeName),
+                new Claim(CustomClaimTypes.COMPANY_COUNTRYID, AppUser.CompanyCountryID.ToString()),
             };
 
             if (AppUser.Permissions is not null)

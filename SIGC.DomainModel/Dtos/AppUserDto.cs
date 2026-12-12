@@ -16,5 +16,6 @@
         public DateTime CurrentDateTime { get; set; }
         public DateTime ExpirationRandomDateTime { get; set; }
         public DateTime ExpirationJWTDateTime { get; set; }
+        public int CompanyCountryID { get; set; }
     }
 }

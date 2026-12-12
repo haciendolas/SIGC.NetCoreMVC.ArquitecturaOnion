@@ -42,7 +42,8 @@ namespace SIGC.Infrastructure.ADONET.SQLSERVER.Repositories.AuthRepositories
                                     CompanyDocumentNumber = Validation.SqlDBToString(ref DataReader, "CompanyDocumentNumber"),                                    
                                     CompanyTradeName = Validation.SqlDBToString(ref DataReader, "CompanyTradeName"),
                                     CompanySocialReason = Validation.SqlDBToString(ref DataReader, "CompanySocialReason"),
-                                    StateID = Validation.SqlDBToInt16(ref DataReader, "StateID")
+                                    CompanyCountryID = Validation.SqlDBToInt32(ref DataReader, "CompanyCountryID"),
+                                    UserRoleCodes = Validation.SqlDBToString(ref DataReader, "UserRoleCodes")
                                 };
                             }
                         }

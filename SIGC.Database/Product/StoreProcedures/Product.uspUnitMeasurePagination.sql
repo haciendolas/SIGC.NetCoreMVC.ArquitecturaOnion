@@ -34,10 +34,10 @@ BEGIN
     IF @PageSize <= 0 SET @PageSize = 10;
 
     SET @RecordsTotal = (SELECT COUNT(UM.UnitMeasureID) FROM Product.UnitMeasure UM WITH(NOLOCK) 
-                          INNER JOIN [Security].Ubigeo Country WITH(NOLOCK) ON UM.CountryID=Country.UbigeoID AND Country.UbigeoClass=92
-	                                                    WHERE UM.RecordStateID<>2 AND 
-															  (@CountryID IS NULL OR @CountryID=0 OR UM.CountryID=@CountryID)  
-													)
+                          INNER JOIN [Security].Ubigeo Country WITH(NOLOCK) ON UM.CountryID=Country.UbigeoID AND Country.UbigeoClass=92 AND Country.StateID<>2
+	                                  WHERE UM.RecordStateID<>2 
+									    	AND (@CountryID IS NULL OR @CountryID=0 OR UM.CountryID=@CountryID)  
+						)
 	                                         
     SELECT UM.UnitMeasureID,UM.UnitMeasureCode,UM.UnitMeasureName,UM.CountryID,Country.UbigeoName AS CountryName,UM.RecordStateID,
 	       ISNULL(UM.UnitMeasureUpdatedDateTime,UM.UnitMeasureCreatedDateTime) AS UnitMeasureLastUpdatedDateTime,
@@ -46,7 +46,7 @@ BEGIN
 		   ISNULL(UM.UnitMeasureUpdatedUserFullName,UM.UnitMeasureCreatedUserFullName) AS UnitMeasureLastUpdatedUserFullName,
 	       COUNT(*) OVER() AS RecordsFiltered
 	 FROM Product.UnitMeasure UM WITH(NOLOCK) 
-	      INNER JOIN [Security].Ubigeo Country WITH(NOLOCK) ON UM.CountryID=Country.UbigeoID AND Country.UbigeoClass=92
+	      INNER JOIN [Security].Ubigeo Country WITH(NOLOCK) ON UM.CountryID=Country.UbigeoID AND Country.UbigeoClass=92 AND Country.StateID<>2
 	  WHERE UM.RecordStateID<>2	      
 		   AND ((@RecordStateID IS NULL OR @RecordStateID=10) OR UM.RecordStateID=@RecordStateID)	      
 		   AND (@CountryID IS NULL OR @CountryID=0 OR UM.CountryID=@CountryID)  

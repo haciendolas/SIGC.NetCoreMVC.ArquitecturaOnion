@@ -15,12 +15,13 @@ namespace SIGC.ApplicationService.Commons.Mappers.Auth
                 UserFirstName = AuthLoginResponse.UserFirstName,
                 UserLastName = AuthLoginResponse.UserLastName,
                 UserMail = AuthLoginResponse.UserMail,
-                CompanyID = AuthLoginResponse.CompanyID,
+                RoleCodes = AuthLoginResponse.UserRoleCodes,
                 IdiomID = (short)IdiomEnum.Spanish,
+                CompanyID = AuthLoginResponse.CompanyID,
                 CompanyDocumentNumber = AuthLoginResponse.CompanyDocumentNumber,
                 CompanyTradeName = AuthLoginResponse.CompanyTradeName,
-                CompanySocialReason = AuthLoginResponse.CompanySocialReason,
-                RoleCodes = "1,2"
+                CompanySocialReason = AuthLoginResponse.CompanySocialReason,                
+                CompanyCountryID = AuthLoginResponse.CompanyCountryID
             };
             return AppUser;
         }

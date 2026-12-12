@@ -1,0 +1,63 @@
+﻿@using SIGC.Presentation.AspNetCoreMVC.Areas.Product.Models.UnitMeasure
+@{
+    Layout = null;
+}
+<form id="frmPresentationCreateUpdate" class="needs-validation" novalidate method="dialog">
+    <h6 class="pt-2">&nbsp;&nbsp;Todos los campos(<i class="ri-asterisk align-middle text-danger"></i>) son obligatorios</h6>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="row pb-2">
+                <label for="txtPresentationID" class="col-sm-3 col-form-label">ID</label>
+                <div class="col-sm-3">
+                    <input type="text" class="form-control" id="txtPresentationID" name="PresentationID" readonly value="GENERADO" />
+                </div>
+            </div>
+            <div class="row pb-2">
+                <label for="cboUnitMeasureID" class="col-sm-3 col-form-label">Unidad de Medida<i class="ri-asterisk align-middle text-danger"></i></label>
+                <div class="col-sm-4">
+                    <select class="form-select" id="cboUnitMeasureID" name="UnitMeasureID">
+                        @if (@ViewBag.UnitMeasureList != null)
+                        {
+                            <option value="">Seleccionar</option>
+                            var UnitMeasureList = ViewBag.UnitMeasureList as List<UnitMeasureListResponseModel>;
+                            @foreach (var Item in UnitMeasureList!)
+                            {
+                                <option value="@Item.UnitMeasureID">@(Item.UnitMeasureCode +"-" + Item.UnitMeasureName)</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="row pb-2">
+                <label for="txtPresentationName" class="col-sm-3 col-form-label">Nombre<i class="ri-asterisk align-middle text-danger"></i></label>
+                <div class="col-sm-7">
+                    <input type="text" class="form-control" id="txtPresentationName" name="PresentationName" maxlength="50" />
+                </div>
+            </div> 
+            <div class="row pb-2">
+                <label for="txtPresentationEquivalence" class="col-sm-3 col-form-label">Equivalencia<i class="ri-asterisk align-middle text-danger"></i></label>
+                <div class="col-sm-2">
+                    <input type="text" class="form-control" id="txtPresentationEquivalence" name="PresentationEquivalence" maxlength="10" />
+                </div>
+            </div>
+            <div class="row pb-2">
+                <label for="chkStateID" class="col-sm-3 col-form-label">Estado</label>
+                <div class="col-sm-4 pt-2">
+                    <div class="form-check form-switch form-switch-md form-switch-secondary" dir="ltr">
+                        <input type="checkbox" class="form-check-input" checked id="chkStateID">
+                        <label class="form-check-label" for="chkStateID">Activo</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-sm-10 mt-3">
+                    <div class="text-end">
+                        <button type="button" class="btn btn-light" id="btnPresentationNew"><i class="ri-file-text-fill align-bottom me-1 fs-13"></i>&nbsp;Nuevo&nbsp;</button>&nbsp;&nbsp;
+                        <button type="button" class="btn btn-primary" id="btnPresentationCreate"><i class="ri-save-3-line align-bottom me-1 fs-13"></i><span>Guardar</span></button>
+                        <button type="button" class="btn btn-primary" id="btnPresentationUpdate"><i class="ri-pencil-fill align-bottom me-1 fs-13"></i>Editar&nbsp;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form> 

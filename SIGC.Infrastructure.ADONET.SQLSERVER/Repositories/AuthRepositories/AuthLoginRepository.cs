@@ -39,13 +39,14 @@ namespace SIGC.Infrastructure.ADONET.SQLSERVER.Repositories.AuthRepositories
                                     UserName = UserCredentials.UserName,
                                     UserFirstName = Validation.SqlDBToString(ref DataReader, "UserFirstName"),
                                     UserLastName = Validation.SqlDBToString(ref DataReader, "UserLastName"),
-                                    UserMail = Validation.SqlDBToString(ref DataReader, "UserMail"),
+                                    UserMail = Validation.SqlDBToString(ref DataReader, "UserMail"),                                   
+                                    UserPhoto = Validation.SqlDBToString(ref DataReader, "UserPhoto"),
+                                    UserRoleCodes = Validation.SqlDBToString(ref DataReader, "UserRoleCodes"),
                                     CompanyID = Validation.SqlDBToInt32(ref DataReader, "CompanyID"),
                                     CompanyDocumentNumber = UserCredentials.CompanyDocumentNumber,
                                     CompanyTradeName = Validation.SqlDBToString(ref DataReader, "CompanyTradeName"),
                                     CompanySocialReason = Validation.SqlDBToString(ref DataReader, "CompanySocialReason"),
-                                    StateID = Validation.SqlDBToInt16(ref DataReader, "StateID"),
-                                    UserPhoto = Validation.SqlDBToString(ref DataReader, "UserPhoto"),
+                                    CompanyCountryID = Validation.SqlDBToInt32(ref DataReader, "CompanyCountryID")
                                 };
                             }
                         }

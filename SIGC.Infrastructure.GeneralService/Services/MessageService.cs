@@ -78,7 +78,11 @@ public class MessageService(IServiceProvider ServiceProvider) : IMessageService
                 { MessageDescriptionConst.EXIST_CATALOGCONFIGURATION_FIELDS, "The inventory configuration has already been added to the establishment" },
                 { MessageDescriptionConst.EXIST_UNITMEASURE_CODE, "The unit of measurement code already exists" },
                 { MessageDescriptionConst.EXIST_UNITMEASURE_NAME, "The unit of measurement name already exists." },
-                { MessageDescriptionConst.EXIST_UNITMEASURE_CODE_AND_NAME, "The unit of measurement code and name already exist." }
+                { MessageDescriptionConst.EXIST_UNITMEASURE_CODE_AND_NAME, "The unit of measurement code and name already exist." },
+                { MessageDescriptionConst.EXIST_CODE, "The code already exists." },
+                { MessageDescriptionConst.EXIST_NAME, "The name already exists." },
+                { MessageDescriptionConst.EXIST_CODE_AND_NAME, "The code and name already exist." },
+                { MessageDescriptionConst.EXIST_PRESENTATION_NAME, "The presentation name already exists." },
             },
 
             [(short)IdiomEnum.Spanish] = new()
@@ -135,7 +139,11 @@ public class MessageService(IServiceProvider ServiceProvider) : IMessageService
                 { MessageDescriptionConst.EXIST_CATALOGCONFIGURATION_FIELDS, "La configuración de inventario ya se encuentra agregada al establecimiento" },
                 { MessageDescriptionConst.EXIST_UNITMEASURE_CODE, "El código de la unidad medida ya existe" },
                 { MessageDescriptionConst.EXIST_UNITMEASURE_NAME, "El nombre de la unidad medida ya existe" },
-                { MessageDescriptionConst.EXIST_UNITMEASURE_CODE_AND_NAME, "El código y el nombre de la unidad medida ya existe" }
+                { MessageDescriptionConst.EXIST_UNITMEASURE_CODE_AND_NAME, "El código y el nombre de la unidad medida ya existe" },
+                { MessageDescriptionConst.EXIST_CODE, "El código ya existe." },
+                { MessageDescriptionConst.EXIST_NAME, "El nombre ya existe." },
+                { MessageDescriptionConst.EXIST_CODE_AND_NAME, "El código y nombre ya existe." },
+                { MessageDescriptionConst.EXIST_PRESENTATION_NAME, "El nombre de la presentación ya existe" },
             }
         };
     }
